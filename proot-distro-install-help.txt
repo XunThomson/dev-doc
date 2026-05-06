@@ -1,0 +1,17 @@
+# 1. 保存并执行安装脚本
+mkdir -p ~/.almalinux
+cat > ~/.almalinux/install.sh << 'EOF'
+# [粘贴上面完整脚本内容]
+EOF
+
+chmod +x ~/.almalinux/install.sh
+~/.almalinux/install.sh
+
+# 2. 启动服务
+~/.almalinux/start-ssh.sh
+
+# 3. 通过 SSH 直接访问（这才是你的目标）
+ssh -o HostKeyAlgorithms=+ssh-rsa root@<手机IP> -p 8023
+
+# 4. 需要时进入容器内部
+~/.almalinux/enter.sh
